@@ -13,6 +13,8 @@ Once installed, the user must download from scipion the deep learning tools (whi
 
 ./scipion installb deepLearningToolkit
 
+In the **Scipion GUI**, the protocol can be found in the **Resolution branch**, with the name: **local deepRes**.
+
 **Input and output**
 
 The algorithm requires as input a **3D Cryo-EM density map** and a **mask** enclosing the macromolecule, and as a result a resolution map is obtained.

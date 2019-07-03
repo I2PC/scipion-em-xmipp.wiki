@@ -1,4 +1,4 @@
-# **DeepRes**
+## **DeepRes**
 
 DeepRes is a method to estimate a new local quality measure for 3D cryoEM maps that adopts the form of a local resolution-type of information. DeepRes is based on deep learning 3D features detection.
 

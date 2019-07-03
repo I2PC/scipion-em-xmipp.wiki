@@ -2,4 +2,9 @@ DeepRes is a method to estimate a new local quality measure for 3D cryoEM maps t
 
 **How to use?**
 
-DeepRes is part of the Xmipp processing package and integrated in the image processing framework Scipion. The algorithm requires as input a **3D Cryo-EM density map** and a **mask** enclosing the macromolecule.
+DeepRes is part of the Xmipp processing package and integrated in the image processing framework Scipion. Therefore, to use DeepRes the user must install Scipion and then install the Xmipp plugin. At the moment (until the new version of Xmipp comes out) the software is in the _devel_ development branch.
+
+**Input and output**
+
+The algorithm requires as input a **3D Cryo-EM density map** and a **mask** enclosing the macromolecule, and as a result a resolution map is obtained.
+Different visualization options have been implemented into Scipion to analyze the results (for example: the local resolution map, a resolution histogram, colored slices of the resolution map and the display of the original map in Chimeera colored according to the obtained resolution values).

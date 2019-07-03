@@ -4,7 +4,7 @@ DeepRes is a method to estimate a new local quality measure for 3D cryoEM maps t
 
 Two networks were previously trained to detect resolutions range between 2.5 and 13 A and between 1.5 and 6 A for very high resolution maps.
 
-**How to use?**
+### **How to use?**
 
 DeepRes is part of the Xmipp processing package and integrated in the image processing framework Scipion. Therefore, to use DeepRes the user must install Scipion and then install the Xmipp plugin. At the moment (until the new version of Xmipp comes out) the software is in the _devel_ development branch. 
 To access this development branch, first, the user must install Scipion from GitHub (see [here](https://scipion-em.github.io/docs/release-2.0.0/docs/scipion-modes/install-from-sources)). Afterwards the user must install the xmipp plugin, but in developer mode to have access to the new developments (see [here](https://github.com/I2PC/xmipp/wiki/Migrating-branches-from-nonPluginized-Scipion-to-the-new-Scipion-Xmipp-structure#xmipp)).

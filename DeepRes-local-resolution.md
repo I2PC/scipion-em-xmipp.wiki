@@ -13,7 +13,7 @@ Once installed, the user must download from scipion the deep learning tools (whi
 
 ./scipion installb deepLearningToolkit
 
-In the **Scipion GUI**, the protocol can be found in the **Resolution branch**, with the name: **local deepRes**.
+In the **Scipion GUI**, the protocol can be found in the **Resolution** branch, with the name: **local deepRes**.
 
 ## **Input and output**
 

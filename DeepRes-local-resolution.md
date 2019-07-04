@@ -2,7 +2,7 @@
 
 DeepRes is a method to estimate a new local quality measure for 3D cryoEM maps that adopts the form of a local resolution-type of information. DeepRes is based on deep learning 3D features detection.
 
-Two networks were previously trained to detect resolutions range between 2.5 and 13 A and between 1.5 and 6 A for very high resolution maps.
+Two networks were previously trained to detect resolutions range between 2.5 and 13 Å and between 1.5 and 6 Å for very high resolution maps.
 
 ## **How to use?**
 

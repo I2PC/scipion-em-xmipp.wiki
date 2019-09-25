@@ -4,7 +4,9 @@ After freezing the `devel` branch and with all bugs fixed, we are able to releas
 
 *If the release only contain changes in the plugin (not in the rest of the Xmipp repositories), you can go to the next section below.*
 
-Make sure that all is self-contained (keep in mind the rest of the Xmipp's repositories) and compatible with the current Scipion version. To do that, go for a fresh compilation as follow. *We assume that the current version of Scipion is installed in `$scipionMASTER`.*
+Make sure that all is self-contained (keep in mind the rest of the Xmipp's repositories) and compatible with the current Scipion version. To do that, go for a fresh compilation as follow
+
+(*We assume that the current version of Scipion is installed in `$scipionMASTER`.*)
 ```
 cd
 git clone https://github.com/I2PC/xmipp xmipp2release

@@ -1,6 +1,19 @@
-After freezing the `devel` branch and with all bugs fixed, we are able to release the changes contained in the `devel` branch. When all code seems right, **we must do a Pull Request** for each Xmipp repository from `devel` to `master`. **Once approved but not merged**, we can proceed with the release.
+Let's assume that we want to make a new Xmipp version from the 'devel' branch with a version name **X.YY.ZZ** where **X=3** (to keep the main version number to be able to sort the version as usual. Also to keep the name *xmipp3*), **YY=Year** of the release, **ZZ=Month** of release. Also, we name the version following Greek gods ([Apollo, Boreas...](https://greekgodsandgoddesses.net/gods/))
+
+### Make a testing branch
+Create a branch where freeze the code and fix some minor bug before to upgrade the version. The usual name for that branch is 'release-X.YY.ZZ'.
+
+### Set the version to the code
+There are three types of version tags. One is the plugin version (in sync with pypi), other is the software version (related with the name of the tgz hosted in the Scipion web) and, finally, the third is the linking from the plugin to the software.
+
+ * **Pypi version**: It must be set at `$XMIPP_BUNDLE/src/scipion-em-xmipp/setup.py` --> [setup( ... version=YY.ZZ ...)](https://github.com/I2PC/scipion-em-xmipp/blob/c12a1115f268ec77edd34bf5c84e6ffad256a818/setup.py#L43). This must be sync with [the pypi versions](https://pypi.org/project/scipion-em-xmipp/#history) since this version is used when the pypi module is created and uploaded.
+ * **Software version**: It must be set at `$XMIPP_BUNDLE/src/xmipp/xmipp` --> [XMIPP_VERSION=X.YY.ZZ](https://github.com/I2PC/xmipp/blob/f152af31ff8ab6400b77c7fb513aa3319901b3a3/xmipp#L41). This version is used when the software is compiled and the `xmipp_version` is done, to create the end-of-installation token (`$XMIPP_HOME/vX.YY.ZZ`) and when the bundle is created using `./xmipp tar ...` with an automatic version.
+ * **Linking version**:It must be set at `$XMIPP_BUNDLE/src/scipion-em-xmipp/xmipp3/__init__.py` --> [_currentVersion = 'X.YY.ZZ'](https://github.com/I2PC/scipion-em-xmipp/blob/c12a1115f268ec77edd34bf5c84e6ffad256a818/xmipp3/__init__.py#L41). This is used to find the binaries to install.
+
 
 ## Creating the Xmipp software bundle
+
+When the `release-x.YY.ZZ` branch is ready and all bugs seem fixed, **we must do a Pull Request** for each Xmipp repository from `release-x.YY.ZZ` to `master`. **Once approved but not merged**, we can start with the release procedure.
 
 *If the release only contain changes in the plugin (not in the rest of the Xmipp repositories), you can go to the next section below.*
 
@@ -12,10 +25,10 @@ cd
 git clone https://github.com/I2PC/xmipp xmipp2release
 cd xmipp2release
 
-$scipionMASTER/scipion run ./xmipp all br=devel N=8
+$scipionMASTER/scipion run ./xmipp all br=release-X.YY.ZZ N=8
 
 $scipionMASTER/scipion uninstallp -p scipion-em-xmipp
-$scipionMASTER/scipion installp -p ~/xmipp2release/src/scipion-em-xmipp --devel --noBin
+$scipionMASTER/scipion installp -p ~/xmipp2release/src/scipion-em-xmipp --devel
 
 rm -rf $scipionMASTER/software/em/xmipp
 ln -s ~/xmipp2release/build $scipionMASTER/software/em/xmipp
@@ -28,18 +41,18 @@ First ensures that the new version info is well set at the [Xmipp main script](h
 
 Then, we are able to create the bundle
 ```
-./xmipp tar Sources br=devel
+./xmipp tar Sources br=release-X.YY.ZZ
 ```
 A `xmippSrc-vX.YY.ZZ.tgz` should be crated, where `X.YY.ZZ` is according to the version info set above. To test it, move it to the Scipion's `software-em` directory and try to install it.
 ```
 mv xmippSrc-vX.YY.ZZ.tgz $scipionMASTER/software/em/
 rm -rf $scipionMASTER/software/em/xmipp   # just in case
 $scipionMASTER/scipion installb xmippSrc-vX.YY.ZZ -j 8
-$scipionMASTER/scipion test xmipp3.tests.test_protocols_xmipp_2d  # to check all is fine
+$scipionMASTER/scipion test xmipp3.tests.test_protocols_xmipp_2d  # to check if all is fine
 ```
 If the installation doesn't work, make sure that [the version number in the plugin](https://github.com/I2PC/scipion-em-xmipp/blob/fa78fc12536b814275b9a1790e3570f69bf5f0fd/xmipp3/__init__.py#L41) match with the above one.
 
-If all seems fine, the bundle `xmippSrc-vX.YY.ZZ.tgz` is ready to work with the plugin under `~/xmipp2release/src/scipion-em-xmipp`, thus upload the `.tgz` to Nolan to be able to get it remotely. If you don't know how to do it, please [ask Scipion's people](mailto:scipion@cnb.csic.es).
+If all seems fine means that bundle `xmippSrc-vX.YY.ZZ.tgz` is compatible to work with the Scipion under `$scipionMASTER` and under the plugin at `~/xmipp2release/src/scipion-em-xmipp`, thus upload the `.tgz` to Nolan to be able to get it remotely. If you don't know how to do it, please [ask Scipion's people](mailto:scipion@cnb.csic.es).
 
 
 ## Creating the PyPip module
@@ -60,8 +73,12 @@ After concluding the two section above, the new Xmipp version is already release
 
 ```
 cd ~/xmipp2release
-./xmipp git tag 'vX.YY.ZZ-GreekGod'
+./xmipp git tag 'vX.YY.ZZ-GreekGod'   # replace GreekGod for one in the list below
 ./xmipp git push origin 'vX.YY.ZZ-GreekGod'
 ```
+we name the version following Greek gods ([Apollo, Boreas...](https://greekgodsandgoddesses.net/gods/))
 
 Finally, **merge the Pull Requests at the 4 repositories** to conclude the release!
+
+## Final considerations
+Probably, you want all the bug fixings during the release also in the `devel` branch. To do so, **make a Pull Request from `release-X.MM.YY` to `devel`**. Once all code is migrated to `master` and `devel`, we are able to delete the branch.

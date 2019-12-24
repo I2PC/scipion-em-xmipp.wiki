@@ -59,7 +59,9 @@ If all seems fine means that bundle `xmippSrc-vX.YY.ZZ.tgz` is compatible to wor
 
 ## Creating the PyPi module
 
-First of all make sure that the [release information](https://github.com/I2PC/scipion-em-xmipp/blob/fa78fc12536b814275b9a1790e3570f69bf5f0fd/setup.py#L43) is updated and match with those above. Then, follow [this](https://scipion-em.github.io/docs/docs/developer/creating-a-plugin#create-and-upload-distribution), which basically is
+**First of all make sure** that the [release information](https://github.com/I2PC/scipion-em-xmipp/blob/fa78fc12536b814275b9a1790e3570f69bf5f0fd/setup.py#L43) is updated and match with those above.
+
+Then, follow [this](https://scipion-em.github.io/docs/docs/developer/creating-a-plugin#create-and-upload-distribution), which basically is
 ```
 cd src/scipion-em-xmipp
 rm -rf dist/*    # To clean the already uploaded modules

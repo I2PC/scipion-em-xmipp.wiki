@@ -1,7 +1,7 @@
 Let's assume that we want to make a new Xmipp version from the 'devel' branch with a version name **X.YY.ZZ** where **X=3** (to keep the main version number to be able to sort the version as usual. Also to keep the name *xmipp3*), **YY=Year** of the release, **ZZ=Month** of release. Also, we name the version following Greek gods ([Apollo, Boreas...](https://greekgodsandgoddesses.net/gods/)), see the [TAGging section below](https://github.com/I2PC/scipion-em-xmipp/wiki/How-to-release-a-new-Xmipp-version#making-a-git-tag-and-promoting-the-code-to-master).
 
-### Make a testing branch
-Create a branch where freeze the code and fix some minor bug before to upgrade the version. The usual name for that branch is 'release-X.YY.ZZ'.
+## Make a testing branch
+Create a branch where freeze the code and fix some minor bug before to upgrade the version. The usual name for that branch is `release-X.YY.ZZ`.
 
 ### Set the version to the code
 There are three types of version tags. One is the plugin version (in sync with pypi), other is the software version (related with the name of the tgz hosted in the Scipion web) and, finally, the third is the linking from the plugin to the software.
@@ -13,7 +13,7 @@ There are three types of version tags. One is the plugin version (in sync with p
 
 ## Creating the Xmipp software bundle
 
-When the `release-x.YY.ZZ` branch is ready and all bugs seem fixed, **we must do a Pull Request** for each Xmipp repository from `release-x.YY.ZZ` to `master`. **Once approved but not merged**, we can start with the release procedure.
+When the `release-X.YY.ZZ` branch is ready and all bugs seem fixed, **we must do a Pull Request** for each Xmipp repository from `release-X.YY.ZZ` to `master`. Once approved but **not merged yet**, we can start with the release procedure.
 
 *If the release only contain changes in the plugin (not in the rest of the Xmipp repositories), you can go to the next section below.*
 
@@ -81,4 +81,6 @@ we name the version following Greek gods ([Apollo, Boreas...](https://greekgodsa
 Finally, **merge the Pull Requests at the 4 repositories** to conclude the release!
 
 ## Final considerations
-Probably, you want all the bug fixings during the release also in the `devel` branch. To do so, **make a Pull Request from `release-X.MM.YY` to `devel`**. Once all code is migrated to `master` and `devel`, we are able to delete the branch.
+Probably, you want all the bug fixings during the release also in the `devel` branch.
+
+To do so, **make a Pull Request from `release-X.MM.YY` to `devel`**. Once all code is migrated to `master` and `devel`, we are able to delete the branch.

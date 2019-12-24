@@ -57,7 +57,7 @@ If the installation doesn't work, make sure that [the version number in the plug
 If all seems fine means that bundle `xmippSrc-vX.YY.ZZ.tgz` is compatible to work with the Scipion under `$scipionMASTER` and under the plugin at `~/xmipp2release/src/scipion-em-xmipp`, thus upload the `.tgz` to Nolan to be able to get it remotely. If you don't know how to do it, please [ask Scipion's people](mailto:scipion@cnb.csic.es).
 
 
-## Creating the PyPip module
+## Creating the PyPi module
 
 First of all make sure that the [release information](https://github.com/I2PC/scipion-em-xmipp/blob/fa78fc12536b814275b9a1790e3570f69bf5f0fd/setup.py#L43) is updated and match with those above. Then, follow [this](https://scipion-em.github.io/docs/docs/developer/creating-a-plugin#create-and-upload-distribution), which basically is
 ```

@@ -83,4 +83,6 @@ Finally, **merge the Pull Requests at the 4 repositories** to conclude the relea
 ## Final considerations
 Probably, you want all the bug fixings during the release also in the `devel` branch.
 
-To do so, **make a Pull Request from `release-X.MM.YY` to `devel`**. Once all code is migrated to `master` and `devel`, we are able to delete the branch.
+To do so, **make a Pull Request from `release-X.MM.YY` to `devel`**.
+
+Once all code is migrated to `master` and `devel`, we are able to delete the branch.

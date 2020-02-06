@@ -1,6 +1,6 @@
 Let's assume that we want to make a new Xmipp version from the 'devel' branch with a version name **X.YY.ZZ** where **X=3** (to keep the main version number to be able to sort the version as usual. Also to keep the name *xmipp3*), **YY=Year** of the release, **ZZ=Month** of release. Also, we name the version following Greek gods ([Apollo, Boreas...](https://greekgodsandgoddesses.net/gods/)), see the [TAGging section below](https://github.com/I2PC/scipion-em-xmipp/wiki/How-to-release-a-new-Xmipp-version#making-a-git-tag-and-promoting-the-code-to-master).
 
-## Make testing branches
+## Make release branches
 Create a branch where freeze the code and fix some minor bug before to upgrade the version for all Xmipp repositories. The usual name for that branch is `release-X.YY.ZZ`.
 
  > If some Xmipp repository has not to be uploaded (scipion-em-xmipp, xmipp, xmippViz, xmippCore), please make this `release-X.YY.ZZ` branch from the `master` one in order to make sure that the update from other repos is compatible. In this way, we will also be able to include some bug fixing during the release procedure.

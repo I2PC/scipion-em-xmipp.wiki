@@ -39,7 +39,7 @@ $scipionMASTER test --grep xmipp --run
 ```
 If all goes well (no error should be in the tests, however we assume some ones... at least all those at [Buildbot](https://http://scipion-test.cnb.csic.es:9980/#/builders/52)) then, we can make the Xmipp bundle.
 
-First ensures that the new version info is well set at the [Xmipp main script](https://github.com/I2PC/xmipp/blob/45c18d3397bcf94581b7568ed583729dfa1cab9f/xmipp#L40-L43). If not, update it, commit the change and push it.
+First ensures that the new version info is well set at the [Xmipp main script](https://github.com/I2PC/xmipp/blob/45c18d3397bcf94581b7568ed583729dfa1cab9f/xmipp#L40-L43). If not, update it, commit the change and push it. **All should be pushed to github since the bundle is done from the github/branch, instead of you local version.**
 
 Then, we are able to create the bundle
 ```

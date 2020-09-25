@@ -66,7 +66,7 @@ Then, follow [this](https://scipion-em.github.io/docs/docs/developer/creating-a-
 cd src/scipion-em-xmipp
 rm -rf dist/*    # To clean the already uploaded modules
 python setup.py sdist
-twine upload dist/* -c "scipion-2.0"
+twine upload dist/* -c "scipion-X.Y"
 ```
 after `-c` flag must be the lowest Scipion's compatible version.
 

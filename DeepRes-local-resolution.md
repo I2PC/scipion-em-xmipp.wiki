@@ -1,1 +1,1 @@
-This pahe has been migrated to [here](https://github.com/I2PC/xmipp/wiki/DeepRes-local-resolution).
+This page has been migrated to [here](https://github.com/I2PC/xmipp/wiki/DeepRes-local-resolution).
